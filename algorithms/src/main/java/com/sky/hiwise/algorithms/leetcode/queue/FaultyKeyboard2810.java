@@ -1,6 +1,5 @@
 package com.sky.hiwise.algorithms.leetcode.queue;
 
-import sun.awt.util.IdentityLinkedList;
 
 import java.util.ArrayDeque;
 import java.util.Deque;

@@ -34,8 +34,22 @@ public class LetterCombinations17 {
         if(digits.equals(""))
             return res;
 
-        findCombination(digits, 0, "");
+        findCombination1(res, digits, 0, "");
         return res;
+    }
+
+    public void findCombination1(List<String> res, String digits, int index, String s){
+        if(index == digits.length()){
+            res.add(s);
+            return;
+        }
+
+        Character c = digits.charAt(index);
+        String letters = letterMap[c - '0'];
+        for(int i = 0 ; i < letters.length() ; i ++){
+            findCombination1(res, digits, index + 1, s + letters.charAt(i));
+        }
+
     }
 
     // s中保存了此时从digits[0...index-1]翻译得到的一个字母字符串
@@ -71,6 +85,9 @@ public class LetterCombinations17 {
     }
 
     public static void main(String[] args) {
+        LetterCombinations17 lc = new LetterCombinations17();
+        List<String> res = lc.letterCombinations("23");
+        printList(res);
     }
 
     Map<String, String> phone = new HashMap<String, String>() {{
